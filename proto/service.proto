@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package service;
+
+option go_package = "./";
+
+// Define gRPC service
+service MyFirst {
+  rpc SayHello (HelloRequest) returns (HelloResponse);
+  rpc GetMenu (MenuRequest) returns (stream MenuResponse);
+  rpc PlaceOrder (Order) returns (Receipt);
+  rpc GetOrder (Order) returns (OrderStatus);
+}
+
+// Request and response messages
+message HelloRequest {
+  string name = 1;
+}
+
+message HelloResponse {
+  string message = 1;
+}
+
+message MenuRequest {}
+
+message MenuResponse {
+  repeated Item items = 1;
+}
+
+message Item {
+  string name = 1;
+  int32 price = 2;
+}
+
+message Order {
+  repeated Item items = 1;
+}
+
+message OrderStatus {
+  string orderId = 1;
+  string status = 2;
+}
+
+message Receipt {
+  string id = 1;
+}
