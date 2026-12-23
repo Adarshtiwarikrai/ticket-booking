@@ -1,3 +1,7 @@
 node_modules
 key.json
 configkey.json
+
+.env
+config.env
+dist

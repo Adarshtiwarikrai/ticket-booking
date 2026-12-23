@@ -1,6 +1,6 @@
-
+import 'dotenv/config'
 import { Client}  from 'pg'
-const client =new Client('postgresql://neondb_owner:Bvk0KX3IxLlT@ep-young-violet-a5yinpzw-pooler.us-east-2.aws.neon.tech/neondb?sslmode=require')
+const client =new Client(process.env.DATABASE_URL)
 client.connect()
 client.query(`
     create table if not exists user_table(
